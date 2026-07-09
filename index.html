@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marlowe &amp; Cross — Documentary Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141210;
+    --paper:#EDE8DE;
+    --safelight:#C9432B;
+    --safelight-dim:#8f2f1e;
+    --grey:#8a8478;
+    --grey-line: rgba(237,232,222,0.16);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--safelight);
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1.4rem 5vw;
+    background:linear-gradient(to bottom, rgba(20,18,16,0.85), rgba(20,18,16,0));
+    backdrop-filter:blur(2px);
+  }
+
+  .brand{
+    font-family:'Fraunces', serif;
+    font-size:1.15rem;
+    font-weight:600;
+    letter-spacing:0.02em;
+  }
+  .brand span{ color:var(--safelight); }
+
+  nav ul{
+    list-style:none;
+    display:flex;
+    gap:2.2rem;
+  }
+  nav a{
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--grey);
+    transition:color .25s ease;
+    position:relative;
+  }
+  nav a:hover, nav a:focus-visible{ color:var(--paper); }
+  nav a:focus-visible{ outline:1px solid var(--safelight); outline-offset:4px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-end;
+    background:#000;
+  }
+  .hero-img{
+    position:absolute;
+    inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    filter:grayscale(1) contrast(1.08);
+    opacity:0.55;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 18% 30%, rgba(201,67,43,0.16), transparent 55%),
+      linear-gradient(to top, rgba(20,18,16,0.98) 8%, rgba(20,18,16,0.35) 55%, rgba(20,18,16,0.55));
+  }
+
+  .hero-content{
+    position:relative;
+    z-index:2;
+    padding:0 5vw 5.5rem;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:2rem;
+  }
+
+  .hero-title{
+    font-size:clamp(3rem, 9vw, 7.5rem);
+    line-height:0.92;
+    max-width:14ch;
+  }
+  .hero-title em{
+    font-style:italic;
+    color:var(--safelight);
+    font-weight:400;
+  }
+
+  .hero-meta{
+    display:flex;
+    flex-direction:column;
+    gap:1.4rem;
+    align-items:flex-end;
+    text-align:right;
+    min-width:220px;
+  }
+
+  .hero-desc{
+    font-size:0.95rem;
+    color:var(--grey);
+    max-width:32ch;
+  }
+
+  .btn{
+    font-family:'Space Mono', monospace;
+    font-size:0.8rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink);
+    background:var(--paper);
+    border:1px solid var(--paper);
+    padding:0.95rem 1.8rem;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+    transition: background .25s ease, color .25s ease, transform .2s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{
+    background:var(--safelight);
+    border-color:var(--safelight);
+    color:var(--paper);
+    transform:translateY(-2px);
+  }
+  .btn:focus-visible{
+    outline:2px solid var(--safelight);
+    outline-offset:3px;
+  }
+  .btn.outline{
+    background:transparent;
+    color:var(--paper);
+  }
+  .btn.outline:hover{
+    background:var(--safelight);
+    border-color:var(--safelight);
+  }
+
+  .frame-counter{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    color:var(--grey);
+    letter-spacing:0.06em;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{
+    padding:7rem 5vw;
+    position:relative;
+  }
+
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:3.5rem;
+    gap:2rem;
+    border-bottom:1px solid var(--grey-line);
+    padding-bottom:2rem;
+  }
+  .section-head h2{
+    font-size:clamp(2rem, 4vw, 3.2rem);
+  }
+  .section-head p{
+    color:var(--grey);
+    max-width:34ch;
+    font-size:0.95rem;
+  }
+
+  /* ---------- GALLERY / CONTACT SHEET ---------- */
+  .gallery{
+    background:var(--ink);
+  }
+
+  .contact-sheet{
+    display:flex;
+    flex-wrap:wrap;
+    gap:1px;
+    background:var(--grey-line);
+    border:1px solid var(--grey-line);
+  }
+
+  .frame{
+    position:relative;
+    flex:1 1 280px;
+    aspect-ratio:4/5;
+    overflow:hidden;
+    background:#000;
+  }
+
+  .frame img{
+    width:100%; height:100%;
+    object-fit:cover;
+    filter:grayscale(0.85) contrast(1.05);
+    transform:scale(1.02);
+    transition:transform .6s ease, filter .6s ease;
+  }
+
+  .frame:hover img{
+    transform:scale(1.1);
+    filter:grayscale(0) contrast(1.05);
+  }
+
+  .frame-tag{
+    position:absolute;
+    left:0.75rem;
+    bottom:0.75rem;
+    z-index:2;
+    font-family:'Space Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.05em;
+    color:var(--paper);
+    background:rgba(20,18,16,0.55);
+    padding:0.25rem 0.55rem;
+    opacity:0;
+    transform:translateY(6px);
+    transition:opacity .3s ease, transform .3s ease;
+  }
+  .frame:hover .frame-tag{ opacity:1; transform:translateY(0); }
+
+  .frame::before{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.55), transparent 45%);
+    z-index:1;
+    pointer-events:none;
+  }
+
+  .sprockets{
+    display:flex;
+    justify-content:space-between;
+    padding:0.5rem 5vw;
+    background:#0d0b0a;
+  }
+  .sprockets span{
+    width:9px; height:9px;
+    background:var(--grey-line);
+  }
+
+  /* ---------- ABOUT STRIP ---------- */
+  .about{
+    display:flex;
+    gap:4rem;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .about-img{
+    flex:1 1 320px;
+    aspect-ratio:3/4;
+    overflow:hidden;
+  }
+  .about-img img{
+    width:100%; height:100%;
+    object-fit:cover;
+    filter:grayscale(1) contrast(1.05);
+  }
+  .about-text{
+    flex:1 1 380px;
+  }
+  .about-text p{
+    color:var(--grey);
+    margin-top:1.2rem;
+    max-width:52ch;
+    font-size:1.02rem;
+  }
+  .stat-row{
+    display:flex;
+    gap:2.5rem;
+    margin-top:2.5rem;
+    flex-wrap:wrap;
+  }
+  .stat span{
+    display:block;
+  }
+  .stat .num{
+    font-family:'Fraunces', serif;
+    font-size:2.2rem;
+    color:var(--safelight);
+  }
+  .stat .label{
+    font-family:'Space Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--grey);
+  }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{
+    background:#0d0b0a;
+    padding:5rem 5vw 2.5rem;
+    border-top:1px solid var(--grey-line);
+  }
+
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    gap:3rem;
+    flex-wrap:wrap;
+    padding-bottom:3rem;
+  }
+
+  .footer-brand h3{
+    font-size:2rem;
+    margin-bottom:0.6rem;
+  }
+  .footer-brand p{
+    color:var(--grey);
+    max-width:32ch;
+    font-size:0.9rem;
+  }
+
+  .footer-col h4{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--safelight);
+    margin-bottom:1rem;
+  }
+  .footer-col p, .footer-col a{
+    display:block;
+    color:var(--paper);
+    font-size:0.95rem;
+    margin-bottom:0.5rem;
+  }
+  .footer-col a:hover{ color:var(--safelight); }
+
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    padding-top:2rem;
+    border-top:1px solid var(--grey-line);
+    font-family:'Space Mono', monospace;
+    font-size:0.68rem;
+    color:var(--grey);
+    letter-spacing:0.04em;
+    flex-wrap:wrap;
+    gap:0.8rem;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .frame img, .btn, .frame-tag{ transition:none; }
+  }
+
+  /* ---------- MEDIA QUERIES ---------- */
+  @media (max-width:900px){
+    .hero-content{ flex-direction:column; align-items:flex-start; gap:2rem; }
+    .hero-meta{ align-items:flex-start; text-align:left; }
+    .about{ flex-direction:column; }
+  }
+
+  @media (max-width:640px){
+    header{ padding:1.1rem 6vw; }
+    nav ul{ gap:1.2rem; }
+    nav a{ font-size:0.68rem; }
+    section{ padding:4.5rem 6vw; }
+    .hero-content{ padding:0 6vw 3.5rem; }
+    .section-head{ flex-direction:column; align-items:flex-start; gap:1rem; }
+    .footer-grid{ flex-direction:column; gap:2.5rem; }
+    .footer-bottom{ flex-direction:column; }
+    .sprockets{ display:none; }
+  }
+
+  @media (max-width:400px){
+    .brand{ font-size:1rem; }
+    .hero-title{ max-width:100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Marlowe <span>&amp;</span> Cross</div>
+  <nav>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <img class="hero-img" src="https://picsum.photos/seed/marlowe-hero/1600/1000" alt="Documentary black and white photograph of a city street">
+  <div class="hero-content">
+    <h1 class="hero-title">Light, <em>unposed.</em></h1>
+    <div class="hero-meta">
+      <p class="hero-desc">Marlowe &amp; Cross is a two-person documentary studio shooting weddings, portraits, and city life on film.</p>
+      <a href="#work" class="btn">View the contact sheet ↓</a>
+      <span class="frame-counter">EST. 2014 — LONDON</span>
+    </div>
+  </div>
+</section>
+
+<div class="sprockets" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<section class="gallery" id="work">
+  <div class="section-head">
+    <h2>Selected frames</h2>
+    <p>A running contact sheet from recent assignments — weddings, portraits, and unplanned street moments.</p>
+  </div>
+
+  <div class="contact-sheet">
+    <div class="frame">
+      <img src="https://picsum.photos/seed/mc-01/700/900" alt="Portrait shot on film">
+      <span class="frame-tag">01 — f/2.0, 1/250s</span>
+    </div>
+    <div class="frame">
+      <img src="https://picsum.photos/seed/mc-02/700/900" alt="Wedding candid moment">
+      <span class="frame-tag">02 — f/1.8, 1/125s</span>
+    </div>
+    <div class="frame">
+      <img src="https://picsum.photos/seed/mc-03/700/900" alt="Street photography scene">
+      <span class="frame-tag">03 — f/8, 1/500s</span>
+    </div>
+    <div class="frame">
+      <img src="https://picsum.photos/seed/mc-04/700/900" alt="Close-up portrait">
+      <span class="frame-tag">04 — f/2.8, 1/200s</span>
+    </div>
+    <div class="frame">
+      <img src="https://picsum.photos/seed/mc-05/700/900" alt="Architectural detail photograph">
+      <span class="frame-tag">05 — f/11, 1/60s</span>
+    </div>
+    <div class="frame">
+      <img src="https://picsum.photos/seed/mc-06/700/900" alt="Candid crowd photograph">
+      <span class="frame-tag">06 — f/4, 1/320s</span>
+    </div>
+    <div class="frame">
+      <img src="https://picsum.photos/seed/mc-07/700/900" alt="Golden hour portrait">
+      <span class="frame-tag">07 — f/1.4, 1/1000s</span>
+    </div>
+    <div class="frame">
+      <img src="https://picsum.photos/seed/mc-08/700/900" alt="Documentary reportage photograph">
+      <span class="frame-tag">08 — f/5.6, 1/160s</span>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-img">
+    <img src="https://picsum.photos/seed/mc-about/800/1000" alt="Photographer at work with a film camera">
+  </div>
+  <div class="about-text">
+    <p class="eyebrow">The studio</p>
+    <h2>Two eyes, one negative.</h2>
+    <p>We work almost entirely on 35mm and medium-format film, favouring available light over flash and quiet moments over posed ones. Every wedding and portrait sitting is shot, developed, and scanned in-house before a single frame is shared.</p>
+    <div class="stat-row">
+      <div class="stat"><span class="num">240+</span><span class="label">Weddings shot</span></div>
+      <div class="stat"><span class="num">11</span><span class="label">Years in the darkroom</span></div>
+      <div class="stat"><span class="num">6</span><span class="label">Countries covered</span></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Marlowe &amp; Cross</h3>
+      <p>Documentary wedding and portrait photography, shot on film, based in London and available worldwide.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Get in touch</h4>
+      <a href="mailto:hello@marlowecross.co">hello@marlowecross.co</a>
+      <a href="tel:+442071234567">+44 20 7123 4567</a>
+      <p>Studio 4, Bankside Yard, London SE1</p>
+    </div>
+    <div class="footer-col">
+      <h4>Follow along</h4>
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">Journal</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Marlowe &amp; Cross Photography</span>
+    <span>Shot on film. Built with care.</span>
+  </div>
+</footer>
+
+</body>
+</html>
